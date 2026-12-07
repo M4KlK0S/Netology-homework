@@ -38,9 +38,11 @@ backend no_match
     http-request return status 403 content-type text/plain string "Forbidden: Use example.local"
 ```
 **Скриншот запросов с доменом example.local (видно веса):**
+
 <img width="901" height="307" alt="image" src="https://github.com/user-attachments/assets/b930db07-3e13-42cf-bfcd-8086b048e131" />
 
 **Скриншот запроса без домена (403 Forbidden):**
+
 <img width="636" height="120" alt="image" src="https://github.com/user-attachments/assets/67d0dadd-042a-43af-9fd2-98f639de5899" />
 
 
