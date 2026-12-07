@@ -12,6 +12,7 @@ listen web_tcp
     server s2 127.0.0.1:9999 check inter 3s
 ```
 **Скриншот чередования ответов:**
+
 <img width="840" height="267" alt="image" src="https://github.com/user-attachments/assets/c4d6db42-7714-4b59-9df8-fc146accb19d" />
 
 ## Задание 2 (HAProxy: Weighted Round Robin L7)
