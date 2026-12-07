@@ -38,7 +38,7 @@ rsync -a --checksum --exclude=".*" /home/kostenkomp/ /tmp/backup/
 
 **Цель:** Написать скрипт с логированием и настроить его запуск раз в день.
 
-#### Шаг 1. Создание скрипта
+#### 1. Создание скрипта
 Создай файл, например, `~/backup_home.sh`:
 ```bash
 nano ~/backup_home.sh
@@ -70,7 +70,7 @@ fi
 chmod +x ~/backup_home.sh
 ```
 
-#### Шаг 2. Настройка cron
+#### 2. Настройка cron
 Открой редактор cron:
 ```bash
 crontab -e
@@ -108,7 +108,7 @@ rsync -av --bwlimit=128 /home/kostenkomp/ /tmp/backup/
 
 Это сложное задание. Суть в том, чтобы использовать rsync с параметром `--link-dest`, который создаёт «жёсткие ссылки» на неизменённые файлы, экономя место (это и есть инкрементный бэкап) .
 
-#### Шаг 1. Скрипт для бэкапа (создаёт 5 копий)
+#### 1. Скрипт для бэкапа (создаёт 5 копий)
 Создай файл `~/remote_backup.sh`:
 ```bash
 #!/bin/bash
@@ -142,7 +142,7 @@ ssh "$REMOTE_USER@$REMOTE_HOST" "rm -f $LATEST_LINK && ln -s $NEW_BACKUP $LATEST
 ssh "$REMOTE_USER@$REMOTE_HOST" "ls -dt $REMOTE_DIR/backup_* | tail -n +6 | xargs -r rm -rf"
 ```
 
-#### Шаг 2. Скрипт для восстановления
+#### 2. Скрипт для восстановления
 Создай файл `~/restore_backup.sh`:
 ```bash
 #!/bin/bash
