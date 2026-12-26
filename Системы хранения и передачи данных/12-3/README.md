@@ -20,7 +20,7 @@ curl -X GET 'localhost:9200/_cluster/health?pretty'
 
 ### Скриншот
 
-<img width="1109" height="476" alt="изображение" src="https://github.com/user-attachments/assets/627662b8-5f6c-4a08-ab2e-251679efc97e" />
+<img width="1109" height="476" alt="изображение" src="https://github.com/user-attachments/assets/b9c936d3-0c2b-4222-aa84-fc78094a756a" />
 
 ---
 
@@ -41,7 +41,7 @@ GET /_cluster/health?pretty
 
 ### Скриншот
 
-<img width="1276" height="369" alt="изображение" src="https://github.com/user-attachments/assets/8c07a080-1258-472e-b418-ef8f97d1f74d" />
+<img width="1276" height="369" alt="изображение" src="https://github.com/user-attachments/assets/4a11bf67-655a-403d-9139-7ce6616b1c3f" />
 
 ---
 
@@ -58,7 +58,7 @@ GET /_cluster/health?pretty
 
 ### Скриншот
 
-<img width="2553" height="470" alt="изображение" src="https://github.com/user-attachments/assets/3b5474df-fae5-44f8-96dc-c645eb92a387" />
+<img width="2553" height="470" alt="изображение" src="https://github.com/user-attachments/assets/71a91285-c1f6-4fab-ae49-93bea4c8608a" />
 
 ---
 
@@ -76,7 +76,7 @@ GET /_cluster/health?pretty
 
 ### Скриншот
 
-<img width="1276" height="439" alt="изображение" src="https://github.com/user-attachments/assets/18074507-16c8-48dc-b52c-709e0c5ef71f" />
+<img width="1276" height="439" alt="изображение" src="https://github.com/user-attachments/assets/5650254a-fd4f-4c1f-9803-02b34e8b6f72" />
 
 ---
 
@@ -106,5 +106,5 @@ myapp (Alpine) → /var/log/myapp/app.log → Filebeat → Logstash (порт 50
 
 ### Скриншот
 
-<img width="1269" height="720" alt="изображение" src="https://github.com/user-attachments/assets/428d4ead-a8b9-4f41-b0c6-69e4669bfb36" />
+<img width="1269" height="720" alt="изображение" src="https://github.com/user-attachments/assets/3ba80c30-3072-4b32-aa85-8e1c17a4be8f" />
 
