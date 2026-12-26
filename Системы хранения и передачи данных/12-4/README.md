@@ -45,3 +45,8 @@
 
 ## Задание 4. Ansible playbook
 
+[ansible.cfg](Системы%20хранения%20и%20передачи%20данных/12-4/ansible/ansible.cfg)
+
+[inventory.ini](Системы%20хранения%20и%20передачи%20данных/12-4/ansible/inventory.ini)
+
+[playbook.yml](Системы%20хранения%20и%20передачи%20данных/12-4/ansible/playbook.yml)
