@@ -1,0 +1,88 @@
+---
+- name: Install and Configure RabbitMQ
+  hosts: rmq_cluster
+  become: yes
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install RabbitMQ
+      apt:
+        name: rabbitmq-server
+        state: present
+
+    - name: Enable management plugin
+      command: rabbitmq-plugins enable rabbitmq_management
+      notify: Restart RabbitMQ
+
+    - name: Start and enable RabbitMQ
+      service:
+        name: rabbitmq-server
+        state: started
+        enabled: yes
+
+    - name: Create admin user
+      command: rabbitmqctl add_user admin admin
+      ignore_errors: yes
+
+    - name: Set admin tags
+      command: rabbitmqctl set_user_tags admin administrator
+
+    - name: Set admin permissions
+      command: rabbitmqctl set_permissions -p / admin ".*" ".*" ".*"
+
+  handlers:
+    - name: Restart RabbitMQ
+      service:
+        name: rabbitmq-server
+        state: restarted
+
+- name: Sync Erlang Cookie
+  hosts: rmq_cluster
+  become: yes
+  tasks:
+    - name: Fetch cookie from master
+      slurp:
+        src: /var/lib/rabbitmq/.erlang.cookie
+      register: cookie_content
+      delegate_to: "{{ groups['rmq_master'][0] }}"
+      run_once: true
+
+    - name: Copy cookie to all nodes
+      copy:
+        content: "{{ cookie_content.content | b64decode }}"
+        dest: /var/lib/rabbitmq/.erlang.cookie
+        owner: rabbitmq
+        group: rabbitmq
+        mode: '0400'
+      notify: Restart RabbitMQ
+
+  handlers:
+    - name: Restart RabbitMQ
+      service:
+        name: rabbitmq-server
+        state: restarted
+
+- name: Join Cluster
+  hosts: rmq_slaves
+  become: yes
+  tasks:
+    - name: Stop app
+      command: rabbitmqctl stop_app
+
+    - name: Reset node
+      command: rabbitmqctl reset
+
+    - name: Join cluster
+      command: rabbitmqctl join_cluster rabbit@{{ groups['rmq_master'][0] }}
+
+    - name: Start app
+      command: rabbitmqctl start_app
+
+- name: Apply Policy
+  hosts: rmq_master
+  become: yes
+  tasks:
+    - name: Set policy
+      command: 'rabbitmqctl set_policy ha-all ".*" "{\"message-ttl\": 86400000}"'
