@@ -4,7 +4,7 @@
 
 ### Скриншот Overview
 
-<img width="1263" height="532" alt="изображение" src="https://github.com/user-attachments/assets/c72ba8b4-080c-42c7-9c04-647c942a801c" />
+<img width="1263" height="532" alt="изображение" src="https://github.com/user-attachments/assets/19ecf8e3-f110-4f51-bb6f-6be77587af99" />
 
 ## Задание 2. Отправка и получение сообщений
 
