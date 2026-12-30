@@ -122,7 +122,7 @@ docker run --name postgres-netology \
 
 ### SQL-скрипт создания схемы
 
-Файл `schema.sql`:
+Файл `schema.sql`
 
 ### Выполнение скрипта
 
